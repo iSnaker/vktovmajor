@@ -1,0 +1,10 @@
+services:
+  tovmajor:
+    build: .
+    #restart: unless-stopped
+    environment:
+      - VK_TOKEN=${VK_TOKEN}
+      - VK_GROUP_ID=${VK_GROUP_ID}
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-gpt-oss:20b-cloud}
+    env_file: .env
